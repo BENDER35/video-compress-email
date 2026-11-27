@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.log
+*.log.mbtree
+passlog*
+release/
+*.zip
+.venv/
+venv/
+.DS_Store

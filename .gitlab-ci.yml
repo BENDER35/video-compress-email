@@ -1,0 +1,33 @@
+stages:
+  - mirror
+
+# GitLab -> GitHub. La dirección inversa la hace
+# .github/workflows/mirror-to-gitlab.yml.
+# El bucle se corta solo: un push sin cambios no dispara un nuevo evento.
+
+variables:
+  GIT_DEPTH: "0"
+  GITHUB_REPO: "https://github.com/BENDER35/video-compress-email.git"
+
+mirror_to_github:
+  stage: mirror
+  image: alpine:latest
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  before_script:
+    - apk add --no-cache git
+  script:
+    - |
+      set -eu
+      if [ -z "${GH_TOKEN:-}" ]; then
+        echo "Falta la variable CI/CD protegida GH_TOKEN en GitLab"
+        exit 1
+      fi
+      git config --global user.name "mirror-bot"
+      git config --global user.email "mirror-bot@users.noreply.gitlab.com"
+      # Token fuera de la URL: git lo pide al helper.
+      git config --global credential.helper '!f() { printf "username=x-access-token\npassword=%s\n" "$GH_TOKEN"; }; f'
+      git remote add github "$GITHUB_REPO" 2>/dev/null || git remote set-url github "$GITHUB_REPO"
+      git fetch --prune origin
+      echo "Sincronizando $CI_COMMIT_SHORT_SHA con $GITHUB_REPO"
+      git push github HEAD:refs/heads/main

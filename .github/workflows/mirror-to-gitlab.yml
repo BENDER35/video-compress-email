@@ -1,0 +1,46 @@
+name: Mirror to GitLab
+
+# GitHub -> GitLab. La dirección inversa la hace .gitlab-ci.yml.
+# El bucle se corta solo: si GitLab ya está actualizado, `git push` no genera
+# evento y no se dispara una nueva ejecución.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    name: Push a GitLab
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout completo
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Configurar identidad
+        run: |
+          git config user.name "mirror-bot"
+          git config user.email "mirror-bot@users.noreply.github.com"
+
+      - name: Sincronizar con GitLab
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          GITLAB_REPO: ${{ vars.GITLAB_REPO }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GITLAB_TOKEN:-}" ]; then
+            echo "::error::Falta el secreto GITLAB_TOKEN en el repositorio de GitHub"
+            exit 1
+          fi
+          TARGET="${GITLAB_REPO:-https://gitlab.com/BENDER_5000/video-compress-email.git}"
+          # El token se entrega mediante credential helper para que no aparezca en la URL.
+          git config --global credential.helper '!f() { printf "username=oauth2\npassword=%s\n" "$GITLAB_TOKEN"; }; f'
+          git remote add gitlab "$TARGET" 2>/dev/null || git remote set-url gitlab "$TARGET"
+          echo "Sincronizando $(git rev-parse --short HEAD) con $TARGET"
+          git push gitlab HEAD:refs/heads/main
