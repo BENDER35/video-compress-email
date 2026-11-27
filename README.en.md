@@ -102,13 +102,15 @@ You can also force a specific binary with the `VCE_FFMPEG` environment variable.
 
 ## Automatic GitHub ↔ GitLab mirror
 
-- GitHub → GitLab: `.github/workflows/mirror-to-gitlab.yml` (GitHub Actions).
-- GitLab → GitHub: `.gitlab-ci.yml` (GitLab CI).
+- GitHub → GitLab: `.github/workflows/mirror-to-gitlab.yml` (GitHub Actions), using a **write-enabled SSH deploy key** registered in the GitLab project.
+- GitLab → GitHub: `.gitlab-ci.yml` (GitLab CI), using a GitHub token.
 
 Required secrets/variables:
 
-- GitHub: repository secret `GITLAB_TOKEN` (GitLab token with `write_repository` permission).
-- GitLab: protected and masked CI/CD variable `GH_TOKEN` (GitHub token with `repo` permission).
+- GitHub: repository secret `GITLAB_SSH_KEY` holding the ed25519 private key (the public key is registered in GitLab with `can_push: true`). Optional `GITLAB_REPO` variable overrides the destination URL.
+- GitLab: protected and masked CI/CD variable `GH_TOKEN` (GitHub token with `repo` permission). `GITHUB_REPO` overrides the destination URL.
+
+> A deploy key is preferred over a GitLab token because it never expires. If you prefer a PAT, create the `GITLAB_TOKEN` secret and adapt the workflow.
 
 The loop stops by itself: once a side is up to date, `git push` produces no event and syncing ends.
 

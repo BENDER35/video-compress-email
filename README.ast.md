@@ -102,13 +102,15 @@ Tamién puedes forzar un binariu concretu cola variable d'enteornu `VCE_FFMPEG`.
 
 ## Espeyu automáticu GitHub ↔ GitLab
 
-- GitHub → GitLab: `.github/workflows/mirror-to-gitlab.yml` (GitHub Actions).
-- GitLab → GitHub: `.gitlab-ci.yml` (GitLab CI).
+- GitHub → GitLab: `.github/workflows/mirror-to-gitlab.yml` (GitHub Actions), per una **clave de despliegue SSH con permisu d'escritura** rexistrada nel proyeutu de GitLab.
+- GitLab → GitHub: `.gitlab-ci.yml` (GitLab CI), per un token de GitHub.
 
 Secretos/variables necesaries:
 
-- GitHub: secretu de repositoriu `GITLAB_TOKEN` (token de GitLab con permisu `write_repository`).
-- GitLab: variable CI/CD protexida y enmascarada `GH_TOKEN` (token de GitHub con permisu `repo`).
+- GitHub: secretu de repositoriu `GITLAB_SSH_KEY` cola clave privada ed25519 (la pública rexístrase en GitLab con `can_push: true`). La variable `GITLAB_REPO` ye opcional y cambia la URL de destín.
+- GitLab: variable CI/CD protexida y enmascarada `GH_TOKEN` (token de GitHub con permisu `repo`). `GITHUB_REPO` cambia la URL de destín.
+
+> Prefierse una clave de despliegue frente a un token de GitLab porque nun caduca. Si usas un PAT, crea'l secretu `GITLAB_TOKEN` y afita'l workflow.
 
 El bucle córtase sólu: cuando un llau yá ta al día, `git push` nun xenera eventu y la sincronización acaba.
 

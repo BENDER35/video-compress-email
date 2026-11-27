@@ -102,13 +102,15 @@ También puedes forzar un binario concreto con la variable de entorno `VCE_FFMPE
 
 ## Espejo automático GitHub ↔ GitLab
 
-- GitHub → GitLab: `.github/workflows/mirror-to-gitlab.yml` (GitHub Actions).
-- GitLab → GitHub: `.gitlab-ci.yml` (GitLab CI).
+- GitHub → GitLab: `.github/workflows/mirror-to-gitlab.yml` (GitHub Actions), mediante una **deploy key SSH con permiso de escritura** añadida al proyecto de GitLab.
+- GitLab → GitHub: `.gitlab-ci.yml` (GitLab CI), mediante un token de GitHub.
 
 Secretos/variables necesarios:
 
-- GitHub: secreto de repositorio `GITLAB_TOKEN` (token de GitLab con permiso `write_repository`).
-- GitLab: variable CI/CD protegida y enmascarada `GH_TOKEN` (token de GitHub con permiso `repo`).
+- GitHub: secreto de repositorio `GITLAB_SSH_KEY` con la clave privada ed25519 de la deploy key (la pública se registra en GitLab con `can_push: true`). Opcionalmente, la variable `GITLAB_REPO` para cambiar la URL destino.
+- GitLab: variable CI/CD protegida y enmascarada `GH_TOKEN` (token de GitHub con permiso `repo`). La variable `GITHUB_REPO` permite cambiar la URL destino.
+
+> Se prefiere una deploy key frente a un token de GitLab porque no caduca. Si usas un token PAT en su lugar, crea el secreto `GITLAB_TOKEN` y cambia el workflow para emplearlo.
 
 El bucle se corta solo: cuando un lado ya está actualizado, `git push` no genera evento y la sincronización se detiene.
 
