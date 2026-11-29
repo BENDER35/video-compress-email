@@ -1,0 +1,56 @@
+# vce.py — Comprime vídeos para enviarlos por correo
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+> Documentation available in Spanish, English and Asturian (bable).
+
+## Description
+
+English · Asturianu / Bable · Guía didáctica (ES) · Tutorial (EN) · Guía didáctica (AST)
+
+## Main files
+
+- `scripts/build_release.py`
+- `tests/test_vce.py`
+- `vce.py`
+
+
+## Requirements
+
+- Git and a Bash terminal (Linux, macOS or WSL).
+- Python 3 or PowerShell depending on the script.
+- Execute permission: `chmod +x *.sh`.
+
+## Installation
+
+```bash
+git clone https://github.com/BENDER35/video-compress-email.git
+cd video-compress-email
+chmod +x *.sh scripts/*.sh 2>/dev/null || true
+```
+
+## Usage
+
+```bash
+git clone https://github.com/BENDER35/video-compress-email.git
+cd video-compress-email
+python vce.py check --install
+python vce.py providers
+python vce.py compress vacaciones.mp4 --provider gmail
+python vce.py compress *.mkv --provider outlook -o ./listo
+```
+
+Run `--help` to see the actual options.
+
+## Automatic mirror
+
+Bidirectional synchronization GitHub ↔ GitLab using GitHub Actions and GitLab CI. Tokens are stored as secrets (`GITLAB_TOKEN` on GitHub, `GH_TOKEN` on GitLab).
+
+- GitHub: `BENDER35/video-compress-email`
+- GitLab: `BENDER_5000/video-compress-email`
+
+To force a manual sync, run `scripts/mirror-to-gitlab.sh` or `scripts/mirror-to-github.sh`.
+
+## License
+
+See the `LICENSE` file in the repository.
