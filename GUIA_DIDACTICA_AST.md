@@ -64,3 +64,9 @@ python vce.py compress *.mkv --provider outlook -o ./listo
 - **dry-run**: simulación que nun cambia nada.
 
 Pa más contestu: English · Asturianu / Bable · Guía didáctica (ES) · Tutorial (EN) · Guía didáctica (AST).
+
+## Apéndiz: Windows
+
+1. Instala WSL2 con `wsl --install` y trabaya dende la distro Ubuntu.
+2. Pa sincronizar espeyos dende PowerShell, define `GITLAB_TOKEN` o `GH_TOKEN` y executa’l `.ps1` correspondiente en `scripts/`.
+3. Comprueba’l resultáu con `git status` y `git ls-remote` en dambes plataformes.
