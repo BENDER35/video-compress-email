@@ -6,12 +6,12 @@ if [[ ! -d /data/data/com.termux/files/usr ]] && [[ -z "${TERMUX_VERSION:-}" ]];
   printf '[aviso] Script preparado para Termux; funciona tambien en Linux con git instalado.\n' >&2
 fi
 # ESPEJO ESTANDAR
-# GitHub Actions -> GitLab: empuja ramas y etiquetas a GitLab.
+# GitHub -> GitLab: empuja ramas y etiquetas a GitLab.
 set -euo pipefail
 
 : "${GITLAB_TOKEN:?Define GITLAB_TOKEN (secreto en GitHub)}"
 
-GITLAB_REPO="${GITLAB_REPO:-BENDER_5000/video-compress-email.git}"
+GITLAB_REPO="${GITLAB_REPO:-BENDER_5000/comp_vid_multicor.git}"
 REMOTE_URL="${MIRROR_URL:-https://oauth2:${GITLAB_TOKEN}@gitlab.com/${GITLAB_REPO}}"
 REMOTE_NAME="gitlab-mirror"
 

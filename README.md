@@ -1,4 +1,9 @@
-# vce.py — Comprime vídeos para enviarlos por correo
+# Mirror Status
+- GitHub: https://github.com/BENDER35/comp_vid_multicor
+- GitLab: https://gitlab.com/BENDER_5000/comp_vid_multicor
+
+This project is mirrored between GitHub and GitLab for backup and accessibility.
+
 
 [English](README.en.md) · [Asturianu / Bable](README.ast.md) · [Guía didáctica (ES)](docs/GUIA_DIDACTICA_ES.md) · [Tutorial (EN)](docs/TUTORIAL_EN.md) · [Guía didáctica (AST)](docs/GUIA_DIDAUTICA_AST.md)
 
